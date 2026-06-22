@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdentityGuard IAM Cloud | Enterprise Identity & Access Management Platform</title>
+  <meta name="description" content="IdentityGuard IAM Cloud - A centralized enterprise platform for Identity & Access Management operations, monitoring, analytics, and secure access control across multi-region AWS deployments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-grid"></div>
+    <div class="login-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4L44 14V26C44 35.941 35.176 44.454 24 47C12.824 44.454 4 35.941 4 26V14L24 4Z" fill="url(#shield-grad)" />
+            <path d="M24 4L44 14V26C44 35.941 35.176 44.454 24 47C12.824 44.454 4 35.941 4 26V14L24 4Z" stroke="rgba(99,179,237,0.4)" stroke-width="1" />
+            <circle cx="24" cy="23" r="5" fill="white" opacity="0.9"/>
+            <path d="M17 32c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+            <defs>
+              <linearGradient id="shield-grad" x1="4" y1="4" x2="44" y2="47" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="login-title">IdentityGuard</h1>
+          <p class="login-subtitle">IAM Cloud Platform</p>
+        </div>
+      </div>
+      <div class="login-card">
+        <h2>Sign In to Platform</h2>
+        <p class="login-desc">Select your role and enter credentials to access the enterprise dashboard.</p>
+        <div class="form-group">
+          <label for="login-role">Access Role</label>
+          <select id="login-role" class="form-control">
+            <option value="admin">Administrator</option>
+            <option value="manager">Manager</option>
+            <option value="staff">Operational Staff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="admin@identityguard.cloud" value="admin@identityguard.cloud" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" value="••••••••" />
+        </div>
+        <div class="login-options">
+          <label class="checkbox-label"><input type="checkbox" checked /> Remember this device</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button id="login-btn" class="btn-primary btn-full" onclick="doLogin()">
+          <span>Authenticate & Enter</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="login-mfa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L19 7L15.45 12L19 17L13.09 15.74L12 22L10.91 15.74L5 17L8.55 12L5 7L10.91 8.26L12 2Z" fill="#F59E0B"/></svg>
+          MFA enabled • AWS Shield Active • Zero-Trust Architecture
+        </div>
+      </div>
+      <div class="login-footer">
+        <span>Powered by</span>
+        <span class="aws-badge">☁️ Amazon Web Services</span>
+        <span>•</span>
+        <span>SOC2 Compliant</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+              <path d="M24 4L44 14V26C44 35.941 35.176 44.454 24 47C12.824 44.454 4 35.941 4 26V14L24 4Z" fill="url(#shield-grad2)"/>
+              <circle cx="24" cy="23" r="5" fill="white" opacity="0.9"/>
+              <path d="M17 32c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+              <defs>
+                <linearGradient id="shield-grad2" x1="4" y1="4" x2="44" y2="47" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6"/>
+                  <stop offset="1" stop-color="#6366F1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-brand">IdentityGuard</div>
+            <div class="sidebar-tagline">IAM Cloud</div>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-user" id="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name-display">Admin User</div>
+          <div class="user-role" id="user-role-display">Administrator</div>
+        </div>
+        <div class="user-status online"></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">OVERVIEW</div>
+        <a href="#" class="nav-item active" data-section="dashboard" onclick="showSection('dashboard', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Executive Dashboard</span>
+          <span class="nav-badge live">LIVE</span>
+        </a>
+
+        <div class="nav-section-label">INFRASTRUCTURE</div>
+        <a href="#" class="nav-item" data-section="architecture" onclick="showSection('architecture', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Cloud Architecture</span>
+        </a>
+        <a href="#" class="nav-item" data-section="linux" onclick="showSection('linux', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21H16M12 17V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Linux Administration</span>
+        </a>
+        <a href="#" class="nav-item" data-section="vms" onclick="showSection('vms', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M5 12H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2v13M8.5 5.5L12 2l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>VM Deployment</span>
+        </a>
+        <a href="#" class="nav-item" data-section="networking" onclick="showSection('networking', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M2 12H22M12 2C9.333 5.333 8 8.667 8 12s1.333 6.667 4 10M12 2c2.667 3.333 4 6.667 4 10s-1.333 6.667-4 10" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>VPC & Networking</span>
+        </a>
+
+        <div class="nav-section-label">SERVICES</div>
+        <a href="#" class="nav-item" data-section="database" onclick="showSection('database', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M21 12c0 1.657-4.03 3-9 3S3 13.657 3 12M21 5v14c0 1.657-4.03 3-9 3s-9-1.343-9-3V5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Database Management</span>
+        </a>
+        <a href="#" class="nav-item" data-section="docker" onclick="showSection('docker', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="10" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="10" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="10" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="5" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="5" width="4" height="4" rx="0.5" stroke="currentColor" stroke-width="1.8"/><path d="M21 10.5c.5-1 .5-3-1.5-3.5-1-2-3.5-2-4.5-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 14.5C2 17 4 18 6 18H18.5C20.5 18 22 16.5 22 14.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Docker & Containers</span>
+        </a>
+
+        <div class="nav-section-label">OPERATIONS</div>
+        <a href="#" class="nav-item" data-section="monitoring" onclick="showSection('monitoring', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Monitoring & Metrics</span>
+          <span class="nav-badge alert">3</span>
+        </a>
+        <a href="#" class="nav-item" data-section="automation" onclick="showSection('automation', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Automation Scripts</span>
+        </a>
+        <a href="#" class="nav-item" data-section="rbac" onclick="showSection('rbac', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>RBAC & Access Control</span>
+        </a>
+
+        <div class="nav-section-label">ANALYTICS</div>
+        <a href="#" class="nav-item" data-section="reporting" onclick="showSection('reporting', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reports & Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-section="pricing" onclick="showSection('pricing', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Pricing Calculator</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-health">
+          <div class="health-dot green"></div>
+          <span>All Systems Operational</span>
+        </div>
+        <div class="sidebar-version">v2.4.1 • AWS us-east-1</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>IdentityGuard</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="breadcrumb-page">Executive Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="region-selector">
+            <div class="region-dot"></div>
+            <span>us-east-1</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <button class="topbar-btn" title="Search" id="search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="topbar-btn notification-btn" title="Alerts" id="notif-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="notif-badge">3</span>
+          </button>
+          <div class="topbar-user" onclick="doLogout()">
+            <div class="topbar-avatar" id="topbar-avatar">A</div>
+            <span id="topbar-username">Admin</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17L21 12L16 7M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content" id="page-content">
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <section id="section-dashboard" class="section active">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Executive Dashboard</h1>
+              <p class="section-desc">Real-time overview of IdentityGuard IAM Cloud operations across all regions</p>
+            </div>
+            <div class="header-actions">
+              <span class="live-indicator"><span class="pulse"></span> Live</span>
+              <button class="btn-secondary" onclick="refreshDashboard()">↻ Refresh</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-users">24,891</div>
+                <div class="kpi-label">Managed Identities</div>
+                <div class="kpi-change positive">↑ 12.4% vs last month</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-policies">1,247</div>
+                <div class="kpi-label">Active IAM Policies</div>
+                <div class="kpi-change positive">↑ 8.1% this quarter</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon orange"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-uptime">99.97%</div>
+                <div class="kpi-label">Platform Uptime</div>
+                <div class="kpi-change positive">↑ SLA Met (99.9%)</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-threats">3</div>
+                <div class="kpi-label">Active Threat Alerts</div>
+                <div class="kpi-change negative">↑ Requires Review</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 21H16M12 17V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-instances">48</div>
+                <div class="kpi-label">EC2 Instances Running</div>
+                <div class="kpi-change positive">↑ 6 new this week</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon teal"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value" id="kpi-cost">$18,420</div>
+                <div class="kpi-label">Monthly AWS Spend</div>
+                <div class="kpi-change positive">↓ 5.2% optimized</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="chart-card large">
+              <div class="chart-header">
+                <h3>Authentication Events (7 Days)</h3>
+                <div class="chart-legend">
+                  <span class="legend-dot blue"></span><span>Success</span>
+                  <span class="legend-dot red"></span><span>Failed</span>
+                  <span class="legend-dot orange"></span><span>MFA Challenge</span>
+                </div>
+              </div>
+              <canvas id="authChart" height="160"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>Access by Role</h3></div>
+              <canvas id="roleChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Alerts & Activity -->
+          <div class="dashboard-bottom">
+            <div class="alerts-panel">
+              <div class="panel-header">
+                <h3>🚨 Active Alerts</h3>
+                <span class="badge-count">3</span>
+              </div>
+              <div id="alerts-list">
+                <div style="color:var(--text-muted);font-size:13px;padding:12px;">Loading alerts from database…</div>
+              </div>
+            </div>
+            <div class="activity-panel">
+              <div class="panel-header"><h3>📋 Recent Activity</h3></div>
+              <div class="activity-list" id="activity-list">
+                <!-- Populated by JS from API -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Region Map -->
+          <div class="region-overview">
+            <div class="panel-header"><h3>🌍 Multi-Region Deployment Status</h3></div>
+            <div class="regions-grid">
+              <div class="region-card active">
+                <div class="region-flag">🇺🇸</div>
+                <div class="region-name">us-east-1</div>
+                <div class="region-label">N. Virginia (Primary)</div>
+                <div class="region-stats">
+                  <span class="stat-pill green">24 EC2</span>
+                  <span class="stat-pill blue">3 RDS</span>
+                  <span class="stat-pill purple">12 ECS</span>
+                </div>
+                <div class="region-status"><div class="status-dot green"></div> Healthy</div>
+              </div>
+              <div class="region-card active">
+                <div class="region-flag">🇺🇸</div>
+                <div class="region-name">us-west-2</div>
+                <div class="region-label">Oregon (Secondary)</div>
+                <div class="region-stats">
+                  <span class="stat-pill green">12 EC2</span>
+                  <span class="stat-pill blue">2 RDS</span>
+                  <span class="stat-pill purple">8 ECS</span>
+                </div>
+                <div class="region-status"><div class="status-dot green"></div> Healthy</div>
+              </div>
+              <div class="region-card active">
+                <div class="region-flag">🇮🇳</div>
+                <div class="region-name">ap-south-1</div>
+                <div class="region-label">Mumbai (APAC)</div>
+                <div class="region-stats">
+                  <span class="stat-pill green">8 EC2</span>
+                  <span class="stat-pill blue">1 RDS</span>
+                  <span class="stat-pill purple">6 ECS</span>
+                </div>
+                <div class="region-status"><div class="status-dot orange"></div> Alert</div>
+              </div>
+              <div class="region-card">
+                <div class="region-flag">🇩🇪</div>
+                <div class="region-name">eu-central-1</div>
+                <div class="region-label">Frankfurt (EU)</div>
+                <div class="region-stats">
+                  <span class="stat-pill green">4 EC2</span>
+                  <span class="stat-pill blue">1 RDS</span>
+                  <span class="stat-pill purple">4 ECS</span>
+                </div>
+                <div class="region-status"><div class="status-dot green"></div> Healthy</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== CLOUD ARCHITECTURE SECTION ===== -->
+        <section id="section-architecture" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Cloud Architecture</h1>
+              <p class="section-desc">AWS multi-region, high-availability infrastructure design for IdentityGuard IAM Cloud</p>
+            </div>
+          </div>
+
+          <div class="arch-overview-cards">
+            <div class="arch-card">
+              <div class="arch-card-icon">🏗️</div>
+              <div class="arch-card-title">Multi-AZ HA Design</div>
+              <div class="arch-card-desc">3 Availability Zones per region with automatic failover and load balancing</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-card-icon">🌐</div>
+              <div class="arch-card-title">4 Active Regions</div>
+              <div class="arch-card-desc">Global distribution across US-East, US-West, APAC, and EU Frankfurt</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-card-icon">🔒</div>
+              <div class="arch-card-title">Zero-Trust Network</div>
+              <div class="arch-card-desc">VPC isolation, private subnets, NACLs, Security Groups & AWS WAF</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-card-icon">⚡</div>
+              <div class="arch-card-title">Auto Scaling</div>
+              <div class="arch-card-desc">Elastic scaling from 2 to 100+ instances based on IAM request load</div>
+            </div>
+          </div>
+
+          <!-- Architecture Diagram -->
+          <div class="arch-diagram-container">
+            <div class="arch-diagram-header">
+              <h3>AWS VPC Architecture — us-east-1 (Primary)</h3>
+              <span class="diagram-badge">Interactive Diagram</span>
+            </div>
+            <div class="arch-diagram">
+              <!-- Internet Layer -->
+              <div class="arch-layer internet-layer">
+                <div class="layer-label">🌐 Internet</div>
+                <div class="arch-service-row">
+                  <div class="arch-service" title="Route 53 DNS">
+                    <div class="service-icon dns">R53</div>
+                    <div class="service-name">Route 53</div>
+                    <div class="service-desc">DNS & Health Checks</div>
+                  </div>
+                  <div class="arch-service" title="CloudFront CDN">
+                    <div class="service-icon cdn">CF</div>
+                    <div class="service-name">CloudFront</div>
+                    <div class="service-desc">Global CDN</div>
+                  </div>
+                  <div class="arch-service" title="WAF">
+                    <div class="service-icon waf">WAF</div>
+                    <div class="service-name">AWS WAF</div>
+                    <div class="service-desc">Web Firewall</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VPC Layer -->
+              <div class="arch-layer vpc-layer">
+                <div class="layer-label">🔷 VPC: 10.0.0.0/16</div>
+
+                <!-- Public Subnet -->
+                <div class="subnet public-subnet">
+                  <div class="subnet-label">Public Subnets (AZ-1a, AZ-1b, AZ-1c)</div>
+                  <div class="arch-service-row">
+                    <div class="arch-service small">
+                      <div class="service-icon alb">ALB</div>
+                      <div class="service-name">App Load Balancer</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon nat">NAT</div>
+                      <div class="service-name">NAT Gateway</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon bastion">BH</div>
+                      <div class="service-name">Bastion Host</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Private App Subnet -->
+                <div class="subnet private-subnet">
+                  <div class="subnet-label">Private App Subnets (AZ-1a, AZ-1b, AZ-1c)</div>
+                  <div class="arch-service-row">
+                    <div class="arch-service small">
+                      <div class="service-icon ec2">EC2</div>
+                      <div class="service-name">IAM API Servers</div>
+                      <div class="service-desc">t3.large × 8</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon ecs">ECS</div>
+                      <div class="service-name">Microservices</div>
+                      <div class="service-desc">Fargate Tasks × 12</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon ec2">EC2</div>
+                      <div class="service-name">Auth Workers</div>
+                      <div class="service-desc">t3.medium × 4</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon ec2">EC2</div>
+                      <div class="service-name">Admin Portal</div>
+                      <div class="service-desc">t3.small × 2</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Private DB Subnet -->
+                <div class="subnet db-subnet">
+                  <div class="subnet-label">Private DB Subnets (AZ-1a, AZ-1b)</div>
+                  <div class="arch-service-row">
+                    <div class="arch-service small">
+                      <div class="service-icon rds">RDS</div>
+                      <div class="service-name">MySQL Primary</div>
+                      <div class="service-desc">db.r6g.xlarge</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon rds-r">RDS</div>
+                      <div class="service-name">MySQL Replica</div>
+                      <div class="service-desc">Read Replica AZ-1b</div>
+                    </div>
+                    <div class="arch-service small">
+                      <div class="service-icon redis">Redis</div>
+                      <div class="service-name">ElastiCache</div>
+                      <div class="service-desc">Session Store</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AWS Services Layer -->
+              <div class="arch-layer services-layer">
+                <div class="layer-label">☁️ AWS Managed Services</div>
+                <div class="arch-service-row">
+                  <div class="arch-service small"><div class="service-icon s3">S3</div><div class="service-name">S3 Buckets</div><div class="service-desc">Logs & Backups</div></div>
+                  <div class="arch-service small"><div class="service-icon cw">CW</div><div class="service-name">CloudWatch</div><div class="service-desc">Monitoring</div></div>
+                  <div class="arch-service small"><div class="service-icon iam-s">IAM</div><div class="service-name">AWS IAM</div><div class="service-desc">Access Mgmt</div></div>
+                  <div class="arch-service small"><div class="service-icon kms">KMS</div><div class="service-name">KMS</div><div class="service-desc">Encryption</div></div>
+                  <div class="arch-service small"><div class="service-icon ct">CT</div><div class="service-name">CloudTrail</div><div class="service-desc">Audit Logs</div></div>
+                  <div class="arch-service small"><div class="service-icon secrets">SM</div><div class="service-name">Secrets Mgr</div><div class="service-desc">Credentials</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HA Specs -->
+          <div class="specs-grid">
+            <div class="spec-card">
+              <h4>High Availability</h4>
+              <div class="spec-list">
+                <div class="spec-item"><span>RTO</span><span class="spec-val green">&lt; 15 minutes</span></div>
+                <div class="spec-item"><span>RPO</span><span class="spec-val green">&lt; 5 minutes</span></div>
+                <div class="spec-item"><span>Target SLA</span><span class="spec-val green">99.99%</span></div>
+                <div class="spec-item"><span>Availability Zones</span><span class="spec-val">3 per region</span></div>
+                <div class="spec-item"><span>Failover</span><span class="spec-val">Automatic</span></div>
+              </div>
+            </div>
+            <div class="spec-card">
+              <h4>Scalability</h4>
+              <div class="spec-list">
+                <div class="spec-item"><span>Min Instances</span><span class="spec-val">2</span></div>
+                <div class="spec-item"><span>Max Instances</span><span class="spec-val">100+</span></div>
+                <div class="spec-item"><span>Scale-Out Trigger</span><span class="spec-val">CPU &gt; 70%</span></div>
+                <div class="spec-item"><span>Scale-In Trigger</span><span class="spec-val">CPU &lt; 30%</span></div>
+                <div class="spec-item"><span>DB Scaling</span><span class="spec-val">Aurora Serverless</span></div>
+              </div>
+            </div>
+            <div class="spec-card">
+              <h4>Security</h4>
+              <div class="spec-list">
+                <div class="spec-item"><span>Encryption at Rest</span><span class="spec-val green">AES-256</span></div>
+                <div class="spec-item"><span>Encryption in Transit</span><span class="spec-val green">TLS 1.3</span></div>
+                <div class="spec-item"><span>MFA</span><span class="spec-val green">Enforced</span></div>
+                <div class="spec-item"><span>WAF Rules</span><span class="spec-val">247 active</span></div>
+                <div class="spec-item"><span>Compliance</span><span class="spec-val">SOC2 / ISO27001</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== LINUX ADMINISTRATION SECTION ===== -->
+        <section id="section-linux" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Linux Administration</h1>
+              <p class="section-desc">Server configuration, user management, process monitoring, and system automation</p>
+            </div>
+            <button class="btn-primary" onclick="openTerminal()">⌨️ Open Terminal</button>
+          </div>
+
+          <!-- Terminal -->
+          <div class="terminal-card" id="terminal-card" style="display:none;">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="terminal-title">admin@iam-server-01:~$ — SSH Session</div>
+              <button onclick="closeTerminal()" style="background:none;border:none;color:#888;cursor:pointer;font-size:18px;">×</button>
+            </div>
+            <div class="terminal-output" id="terminal-output"></div>
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">admin@iam-server-01:~$</span>
+              <input type="text" id="terminal-input" class="terminal-input" placeholder="Type a command..." onkeydown="handleTerminal(event)" />
+            </div>
+          </div>
+
+          <div class="linux-grid">
+            <!-- Users & Groups -->
+            <div class="linux-panel">
+              <div class="panel-header">
+                <h3>👤 Users & Groups</h3>
+                <button class="btn-sm" onclick="addUser()">+ Add User</button>
+              </div>
+              <table class="data-table">
+                <thead><tr><th>Username</th><th>Group</th><th>Shell</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="users-table">
+                  <tr><td><code>iam_admin</code></td><td>sudo, iam-admins</td><td>/bin/bash</td><td><span class="badge green">Active</span></td><td><button class="btn-xs">Edit</button></td></tr>
+                  <tr><td><code>db_operator</code></td><td>db-ops</td><td>/bin/bash</td><td><span class="badge green">Active</span></td><td><button class="btn-xs">Edit</button></td></tr>
+                  <tr><td><code>deploy_bot</code></td><td>deployers</td><td>/bin/sh</td><td><span class="badge green">Active</span></td><td><button class="btn-xs">Edit</button></td></tr>
+                  <tr><td><code>audit_reader</code></td><td>readers</td><td>/bin/bash</td><td><span class="badge yellow">Locked</span></td><td><button class="btn-xs">Edit</button></td></tr>
+                  <tr><td><code>nginx_svc</code></td><td>www-data</td><td>/sbin/nologin</td><td><span class="badge green">Active</span></td><td><button class="btn-xs">Edit</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- File Permissions -->
+            <div class="linux-panel">
+              <div class="panel-header"><h3>🔐 File Permissions</h3></div>
+              <table class="data-table">
+                <thead><tr><th>Path</th><th>Permissions</th><th>Owner</th><th>Group</th></tr></thead>
+                <tbody>
+                  <tr><td><code>/etc/iam/config</code></td><td><code class="perm">640</code></td><td>iam_admin</td><td>iam-admins</td></tr>
+                  <tr><td><code>/var/log/iam/</code></td><td><code class="perm">755</code></td><td>iam_admin</td><td>iam-admins</td></tr>
+                  <tr><td><code>/opt/identityguard/</code></td><td><code class="perm">750</code></td><td>iam_admin</td><td>deployers</td></tr>
+                  <tr><td><code>/etc/nginx/nginx.conf</code></td><td><code class="perm">644</code></td><td>root</td><td>root</td></tr>
+                  <tr><td><code>/var/lib/mysql/</code></td><td><code class="perm">700</code></td><td>mysql</td><td>mysql</td></tr>
+                  <tr><td><code>/home/iam_admin/</code></td><td><code class="perm">700</code></td><td>iam_admin</td><td>iam_admin</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Process Monitor -->
+            <div class="linux-panel">
+              <div class="panel-header">
+                <h3>⚙️ Process Monitor (top)</h3>
+                <span class="live-indicator small"><span class="pulse"></span> Live</span>
+              </div>
+              <div class="process-table-wrapper">
+                <table class="data-table mono">
+                  <thead><tr><th>PID</th><th>USER</th><th>%CPU</th><th>%MEM</th><th>COMMAND</th></tr></thead>
+                  <tbody id="process-table">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Cron Jobs -->
+            <div class="linux-panel">
+              <div class="panel-header">
+                <h3>⏰ Cron Job Scheduler</h3>
+                <button class="btn-sm" onclick="addCron()">+ Add Job</button>
+              </div>
+              <table class="data-table">
+                <thead><tr><th>Schedule</th><th>Command</th><th>Last Run</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><code>0 2 * * *</code></td><td><code>backup_db.sh</code></td><td>02:00 today</td><td><span class="badge green">Success</span></td></tr>
+                  <tr><td><code>*/5 * * * *</code></td><td><code>health_check.sh</code></td><td>5 min ago</td><td><span class="badge green">Success</span></td></tr>
+                  <tr><td><code>0 6 * * 1</code></td><td><code>cert_renew.sh</code></td><td>Mon 06:00</td><td><span class="badge green">Success</span></td></tr>
+                  <tr><td><code>30 1 * * *</code></td><td><code>log_rotate.sh</code></td><td>01:30 today</td><td><span class="badge green">Success</span></td></tr>
+                  <tr><td><code>0 */4 * * *</code></td><td><code>sync_policies.sh</code></td><td>08:00 today</td><td><span class="badge yellow">Running</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- System Logs -->
+            <div class="linux-panel full-width">
+              <div class="panel-header">
+                <h3>📜 System Logs (/var/log/syslog)</h3>
+                <div class="log-filters">
+                  <button class="log-filter-btn active" onclick="filterLog('all', this)">All</button>
+                  <button class="log-filter-btn" onclick="filterLog('error', this)">Errors</button>
+                  <button class="log-filter-btn" onclick="filterLog('warn', this)">Warnings</button>
+                  <button class="log-filter-btn" onclick="filterLog('info', this)">Info</button>
+                </div>
+              </div>
+              <div class="log-viewer" id="system-logs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VM DEPLOYMENT SECTION ===== -->
+        <section id="section-vms" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">VM Deployment (EC2)</h1>
+              <p class="section-desc">Manage EC2 instances, deploy Apache/Nginx web servers, SSH access and service lifecycle</p>
+            </div>
+            <button class="btn-primary" onclick="launchInstance()">+ Launch Instance</button>
+          </div>
+
+          <div class="vm-stats-row">
+            <div class="vm-stat"><span class="vm-stat-val green">38</span><span class="vm-stat-label">Running</span></div>
+            <div class="vm-stat"><span class="vm-stat-val yellow">6</span><span class="vm-stat-label">Pending</span></div>
+            <div class="vm-stat"><span class="vm-stat-val red">4</span><span class="vm-stat-label">Stopped</span></div>
+            <div class="vm-stat"><span class="vm-stat-val blue">48</span><span class="vm-stat-label">Total</span></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>EC2 Instances</h3>
+              <input type="text" class="search-input" placeholder="🔍 Search instances..." oninput="filterInstances(this.value)" />
+            </div>
+            <table class="data-table" id="vm-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" /></th>
+                  <th>Instance ID</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>State</th>
+                  <th>Public IP</th>
+                  <th>Private IP</th>
+                  <th>Web Service</th>
+                  <th>Region/AZ</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vm-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Deployment Console -->
+          <div class="charts-row">
+            <div class="panel-card">
+              <div class="panel-header"><h3>🚀 Quick Deploy — Apache/Nginx</h3></div>
+              <div class="deploy-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Instance Type</label>
+                    <select class="form-control"><option>t3.micro</option><option>t3.small</option><option>t3.medium</option><option selected>t3.large</option><option>c5.xlarge</option></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Web Server</label>
+                    <select class="form-control"><option>Apache 2.4</option><option selected>Nginx 1.24</option></select>
+                  </div>
+                  <div class="form-group">
+                    <label>AMI</label>
+                    <select class="form-control"><option>Amazon Linux 2023</option><option>Ubuntu 22.04 LTS</option><option>RHEL 9</option></select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Key Pair (SSH)</label>
+                    <select class="form-control"><option>iam-prod-keypair</option><option>iam-staging-keypair</option></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Subnet</label>
+                    <select class="form-control"><option>Private App Subnet AZ-1a</option><option>Private App Subnet AZ-1b</option><option>Private App Subnet AZ-1c</option></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Security Group</label>
+                    <select class="form-control"><option>sg-iam-web-servers</option><option>sg-iam-api</option></select>
+                  </div>
+                </div>
+                <button class="btn-primary" onclick="deployInstance()">⚡ Deploy Instance</button>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-header"><h3>🔧 SCP File Transfer</h3></div>
+              <div class="deploy-form">
+                <div class="form-group"><label>Source File</label><input class="form-control" value="/deploy/identityguard-v2.4.1.tar.gz" /></div>
+                <div class="form-group"><label>Target Host</label><input class="form-control" value="ubuntu@10.0.2.145:/opt/identityguard/" /></div>
+                <div class="form-group"><label>SSH Key</label><input class="form-control" value="~/.ssh/iam-prod-keypair.pem" /></div>
+                <div class="scp-cmd">
+                  <code>scp -i ~/.ssh/iam-prod-keypair.pem /deploy/identityguard-v2.4.1.tar.gz ubuntu@10.0.2.145:/opt/identityguard/</code>
+                </div>
+                <button class="btn-secondary" onclick="simulateSCP()">📤 Execute SCP Transfer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- systemctl panel -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>🔄 Service Management (systemctl)</h3></div>
+            <div class="service-grid" id="service-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== DATABASE SECTION ===== -->
+        <section id="section-database" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Database Management</h1>
+              <p class="section-desc">MySQL/MariaDB operational records, analytics, backup procedures, and recovery strategies</p>
+            </div>
+          </div>
+
+          <div class="db-overview">
+            <div class="db-server-card primary">
+              <div class="db-server-badge">PRIMARY</div>
+              <div class="db-icon">🗄️</div>
+              <div class="db-name">iam-db-primary</div>
+              <div class="db-type">MySQL 8.0.35 • db.r6g.xlarge</div>
+              <div class="db-region">us-east-1a • Multi-AZ enabled</div>
+              <div class="db-metrics">
+                <div class="db-metric"><span>Connections</span><span class="val">248/500</span></div>
+                <div class="db-metric"><span>Storage</span><span class="val">847GB/2TB</span></div>
+                <div class="db-metric"><span>IOPS</span><span class="val">3,200</span></div>
+                <div class="db-metric"><span>Replication Lag</span><span class="val green">0ms</span></div>
+              </div>
+              <div class="db-status"><div class="status-dot green"></div> Available</div>
+            </div>
+            <div class="db-server-card replica">
+              <div class="db-server-badge secondary">REPLICA</div>
+              <div class="db-icon">📊</div>
+              <div class="db-name">iam-db-replica-1</div>
+              <div class="db-type">MySQL 8.0.35 • db.r6g.large</div>
+              <div class="db-region">us-east-1b • Read Replica</div>
+              <div class="db-metrics">
+                <div class="db-metric"><span>Connections</span><span class="val">92/300</span></div>
+                <div class="db-metric"><span>Storage</span><span class="val">847GB/2TB</span></div>
+                <div class="db-metric"><span>IOPS</span><span class="val">1,200</span></div>
+                <div class="db-metric"><span>Replication Lag</span><span class="val green">12ms</span></div>
+              </div>
+              <div class="db-status"><div class="status-dot green"></div> Available</div>
+            </div>
+            <div class="db-server-card dr">
+              <div class="db-server-badge dr-badge">DR</div>
+              <div class="db-icon">🔄</div>
+              <div class="db-name">iam-db-dr-west</div>
+              <div class="db-type">MySQL 8.0.35 • db.r6g.xlarge</div>
+              <div class="db-region">us-west-2 • Cross-Region Replica</div>
+              <div class="db-metrics">
+                <div class="db-metric"><span>Connections</span><span class="val">0/500</span></div>
+                <div class="db-metric"><span>Storage</span><span class="val">847GB/2TB</span></div>
+                <div class="db-metric"><span>IOPS</span><span class="val">0</span></div>
+                <div class="db-metric"><span>Replication Lag</span><span class="val yellow">340ms</span></div>
+              </div>
+              <div class="db-status"><div class="status-dot yellow"></div> Standby DR</div>
+            </div>
+          </div>
+
+          <!-- Schemas & Tables -->
+          <div class="charts-row">
+            <div class="panel-card">
+              <div class="panel-header"><h3>📋 IAM Database Schema</h3></div>
+              <div class="schema-list">
+                <div class="schema-item" onclick="toggleSchema(this)">
+                  <span class="schema-arrow">▶</span>
+                  <span class="schema-db-icon">🗃️</span>
+                  <span>iam_core</span>
+                  <span class="schema-count">8 tables</span>
+                </div>
+                <div class="schema-children" style="display:none;">
+                  <div class="schema-table">📋 users (24,891 rows)</div>
+                  <div class="schema-table">📋 roles (147 rows)</div>
+                  <div class="schema-table">📋 policies (1,247 rows)</div>
+                  <div class="schema-table">📋 groups (89 rows)</div>
+                  <div class="schema-table">📋 permissions (8,423 rows)</div>
+                  <div class="schema-table">📋 role_assignments (31,204 rows)</div>
+                  <div class="schema-table">📋 policy_attachments (4,892 rows)</div>
+                  <div class="schema-table">📋 audit_log (2.1M rows)</div>
+                </div>
+                <div class="schema-item" onclick="toggleSchema(this)">
+                  <span class="schema-arrow">▶</span>
+                  <span class="schema-db-icon">🗃️</span>
+                  <span>iam_auth</span>
+                  <span class="schema-count">5 tables</span>
+                </div>
+                <div class="schema-children" style="display:none;">
+                  <div class="schema-table">📋 sessions (48,291 rows)</div>
+                  <div class="schema-table">📋 mfa_devices (18,204 rows)</div>
+                  <div class="schema-table">📋 api_keys (3,891 rows)</div>
+                  <div class="schema-table">📋 oauth_tokens (12,934 rows)</div>
+                  <div class="schema-table">📋 failed_logins (892 rows)</div>
+                </div>
+                <div class="schema-item" onclick="toggleSchema(this)">
+                  <span class="schema-arrow">▶</span>
+                  <span class="schema-db-icon">🗃️</span>
+                  <span>iam_analytics</span>
+                  <span class="schema-count">4 tables</span>
+                </div>
+                <div class="schema-children" style="display:none;">
+                  <div class="schema-table">📋 auth_events (5.2M rows)</div>
+                  <div class="schema-table">📋 access_patterns (890K rows)</div>
+                  <div class="schema-table">📋 compliance_reports (4,201 rows)</div>
+                  <div class="schema-table">📋 performance_metrics (8.9M rows)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Query Console -->
+            <div class="panel-card">
+              <div class="panel-header"><h3>🔍 SQL Query Console</h3></div>
+              <div class="query-console">
+                <select class="form-control" id="db-selector" style="margin-bottom:12px;">
+                  <option>iam_core</option>
+                  <option>iam_auth</option>
+                  <option>iam_analytics</option>
+                </select>
+                <textarea class="sql-editor" id="sql-editor" rows="5">SELECT u.username, r.role_name, COUNT(a.id) as auth_count
+FROM users u
+JOIN role_assignments ra ON u.id = ra.user_id
+JOIN roles r ON ra.role_id = r.id
+LEFT JOIN audit_log a ON u.id = a.user_id
+GROUP BY u.id, r.id
+ORDER BY auth_count DESC
+LIMIT 10;</textarea>
+                <div class="query-actions">
+                  <button class="btn-primary" onclick="runQuery()">▶ Execute Query</button>
+                  <button class="btn-secondary" onclick="explainQuery()">⚡ EXPLAIN</button>
+                </div>
+                <div class="query-result" id="query-result" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backup Status -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>💾 Backup & Recovery Status</h3></div>
+            <div class="backup-grid">
+              <div class="backup-item">
+                <div class="backup-type">Automated Daily Snapshot</div>
+                <div class="backup-details">Last: Today 02:00 UTC • Next: Tomorrow 02:00 UTC</div>
+                <div class="backup-retention">Retention: 30 days • Size: 847GB</div>
+                <span class="badge green">✓ Successful</span>
+              </div>
+              <div class="backup-item">
+                <div class="backup-type">Transaction Log Backup</div>
+                <div class="backup-details">Frequency: Every 5 minutes • S3: s3://iam-db-backups/logs/</div>
+                <div class="backup-retention">Retention: 7 days • RPO: &lt;5 min</div>
+                <span class="badge green">✓ Active</span>
+              </div>
+              <div class="backup-item">
+                <div class="backup-type">Weekly Full Backup (mysqldump)</div>
+                <div class="backup-details">Schedule: Sunday 01:00 UTC • Encrypted with KMS</div>
+                <div class="backup-retention">Retention: 90 days • Offsite: S3 Glacier</div>
+                <span class="badge green">✓ Successful</span>
+              </div>
+              <div class="backup-item">
+                <div class="backup-type">Cross-Region Backup</div>
+                <div class="backup-details">Destination: us-west-2 S3 • Replication: Active</div>
+                <div class="backup-retention">RTO: &lt;15 min • RPO: &lt;5 min</div>
+                <span class="badge green">✓ Active</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== DOCKER SECTION ===== -->
+        <section id="section-docker" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Docker & Containerization</h1>
+              <p class="section-desc">Container lifecycle management, image registry, and multi-container orchestration</p>
+            </div>
+            <button class="btn-primary" onclick="pullImage()">⬇ Pull Image</button>
+          </div>
+
+          <div class="docker-stats">
+            <div class="docker-stat-card"><div class="stat-num green" id="d-running">12</div><div class="stat-label">Running</div></div>
+            <div class="docker-stat-card"><div class="stat-num yellow" id="d-stopped">3</div><div class="stat-label">Stopped</div></div>
+            <div class="docker-stat-card"><div class="stat-num blue" id="d-images">28</div><div class="stat-label">Images</div></div>
+            <div class="docker-stat-card"><div class="stat-num purple" id="d-volumes">15</div><div class="stat-label">Volumes</div></div>
+            <div class="docker-stat-card"><div class="stat-num teal" id="d-networks">7</div><div class="stat-label">Networks</div></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>🐳 Running Containers</h3>
+              <span class="live-indicator small"><span class="pulse"></span> Live</span>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Container ID</th><th>Image</th><th>Name</th><th>Status</th><th>Ports</th><th>CPU%</th><th>MEM</th><th>Actions</th></tr></thead>
+              <tbody id="docker-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Docker Compose -->
+          <div class="charts-row">
+            <div class="panel-card">
+              <div class="panel-header"><h3>📄 docker-compose.yml — IAM Stack</h3></div>
+              <pre class="code-block"><code id="compose-content">version: '3.8'
+
+services:
+  iam-api:
+    image: identityguard/iam-api:v2.4.1
+    container_name: iam-api
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=mysql-primary
+      - REDIS_HOST=redis-cache
+      - JWT_SECRET=${JWT_SECRET}
+      - AWS_REGION=us-east-1
+    depends_on:
+      - mysql-primary
+      - redis-cache
+    restart: unless-stopped
+    networks:
+      - iam-network
+
+  iam-auth:
+    image: identityguard/auth-service:v2.1.0
+    container_name: iam-auth
+    ports:
+      - "8081:8081"
+    environment:
+      - MFA_PROVIDER=aws-cognito
+      - OAUTH_CLIENT_ID=${OAUTH_CLIENT_ID}
+    restart: unless-stopped
+    networks:
+      - iam-network
+
+  nginx-proxy:
+    image: nginx:1.24-alpine
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - iam-api
+      - iam-auth
+    restart: unless-stopped
+    networks:
+      - iam-network
+
+  mysql-primary:
+    image: mysql:8.0
+    container_name: mysql-primary
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PWD}
+      - MYSQL_DATABASE=iam_core
+    volumes:
+      - mysql-data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - iam-network
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: redis-cache
+    command: redis-server --requirepass ${REDIS_PWD}
+    volumes:
+      - redis-data:/data
+    networks:
+      - iam-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - iam-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - iam-network
+
+networks:
+  iam-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  redis-data:</code></pre>
+            </div>
+            <div class="panel-card">
+              <div class="panel-header"><h3>📦 Docker Images</h3></div>
+              <table class="data-table">
+                <thead><tr><th>Repository</th><th>Tag</th><th>Size</th><th>Created</th></tr></thead>
+                <tbody>
+                  <tr><td>identityguard/iam-api</td><td><span class="badge blue">v2.4.1</span></td><td>284MB</td><td>2 days ago</td></tr>
+                  <tr><td>identityguard/auth-service</td><td><span class="badge blue">v2.1.0</span></td><td>176MB</td><td>5 days ago</td></tr>
+                  <tr><td>nginx</td><td><span class="badge gray">1.24-alpine</span></td><td>42MB</td><td>1 week ago</td></tr>
+                  <tr><td>mysql</td><td><span class="badge gray">8.0</span></td><td>578MB</td><td>2 weeks ago</td></tr>
+                  <tr><td>redis</td><td><span class="badge gray">7-alpine</span></td><td>34MB</td><td>2 weeks ago</td></tr>
+                  <tr><td>prom/prometheus</td><td><span class="badge gray">latest</span></td><td>247MB</td><td>3 days ago</td></tr>
+                  <tr><td>grafana/grafana</td><td><span class="badge gray">latest</span></td><td>402MB</td><td>1 week ago</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== NETWORKING SECTION ===== -->
+        <section id="section-networking" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">VPC & Networking</h1>
+              <p class="section-desc">Virtual Private Cloud configuration, subnets, security groups, firewall rules, and network topology</p>
+            </div>
+          </div>
+
+          <div class="network-overview">
+            <div class="net-card">
+              <div class="net-card-header">🔷 VPC Configuration</div>
+              <div class="net-detail"><span>VPC ID</span><code>vpc-0a1b2c3d4e5f</code></div>
+              <div class="net-detail"><span>CIDR Block</span><code>10.0.0.0/16</code></div>
+              <div class="net-detail"><span>DNS Hostnames</span><span class="badge green">Enabled</span></div>
+              <div class="net-detail"><span>DNS Resolution</span><span class="badge green">Enabled</span></div>
+              <div class="net-detail"><span>Internet Gateway</span><code>igw-0f1e2d3c</code></div>
+              <div class="net-detail"><span>Flow Logs</span><span class="badge green">Active → S3</span></div>
+            </div>
+            <div class="net-card">
+              <div class="net-card-header">🌐 Internet & NAT</div>
+              <div class="net-detail"><span>Internet Gateway</span><span class="badge green">Attached</span></div>
+              <div class="net-detail"><span>NAT Gateway AZ-1a</span><code>nat-0a1b2c3d (EIP: 52.1.2.3)</code></div>
+              <div class="net-detail"><span>NAT Gateway AZ-1b</span><code>nat-0e5f6a7b (EIP: 52.4.5.6)</code></div>
+              <div class="net-detail"><span>VPN Gateway</span><span class="badge green">Active</span></div>
+              <div class="net-detail"><span>Direct Connect</span><span class="badge yellow">Planned</span></div>
+            </div>
+            <div class="net-card">
+              <div class="net-card-header">📡 Route Tables</div>
+              <div class="net-detail"><span>Public RT</span><code>rtb-public (0.0.0.0/0 → igw)</code></div>
+              <div class="net-detail"><span>Private App RT</span><code>rtb-private-app (0.0.0.0/0 → nat)</code></div>
+              <div class="net-detail"><span>Private DB RT</span><code>rtb-private-db (local only)</code></div>
+              <div class="net-detail"><span>VPC Peering</span><code>pcx-stagingvpc</code></div>
+            </div>
+          </div>
+
+          <!-- Subnets Table -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>🗺️ Subnets</h3></div>
+            <table class="data-table">
+              <thead><tr><th>Subnet ID</th><th>Name</th><th>AZ</th><th>CIDR</th><th>Type</th><th>Available IPs</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><code>subnet-pub-1a</code></td><td>Public-AZ1a</td><td>us-east-1a</td><td><code>10.0.1.0/24</code></td><td><span class="badge blue">Public</span></td><td>248</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-pub-1b</code></td><td>Public-AZ1b</td><td>us-east-1b</td><td><code>10.0.2.0/24</code></td><td><span class="badge blue">Public</span></td><td>247</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-pub-1c</code></td><td>Public-AZ1c</td><td>us-east-1c</td><td><code>10.0.3.0/24</code></td><td><span class="badge blue">Public</span></td><td>250</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-app-1a</code></td><td>PrivApp-AZ1a</td><td>us-east-1a</td><td><code>10.0.10.0/24</code></td><td><span class="badge gray">Private</span></td><td>192</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-app-1b</code></td><td>PrivApp-AZ1b</td><td>us-east-1b</td><td><code>10.0.11.0/24</code></td><td><span class="badge gray">Private</span></td><td>195</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-app-1c</code></td><td>PrivApp-AZ1c</td><td>us-east-1c</td><td><code>10.0.12.0/24</code></td><td><span class="badge gray">Private</span></td><td>198</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-db-1a</code></td><td>PrivDB-AZ1a</td><td>us-east-1a</td><td><code>10.0.20.0/24</code></td><td><span class="badge red">DB Private</span></td><td>245</td><td><span class="badge green">Available</span></td></tr>
+                <tr><td><code>subnet-db-1b</code></td><td>PrivDB-AZ1b</td><td>us-east-1b</td><td><code>10.0.21.0/24</code></td><td><span class="badge red">DB Private</span></td><td>246</td><td><span class="badge green">Available</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Security Groups -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>🔒 Security Groups & Firewall Rules</h3></div>
+            <div class="sg-list" id="sg-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== MONITORING SECTION ===== -->
+        <section id="section-monitoring" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Monitoring & Metrics</h1>
+              <p class="section-desc">Real-time CPU, memory, storage, network metrics and application performance monitoring</p>
+            </div>
+            <span class="live-indicator"><span class="pulse"></span> CloudWatch Live</span>
+          </div>
+
+          <!-- Metrics Cards -->
+          <div class="metrics-grid" id="metrics-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Charts -->
+          <div class="charts-row">
+            <div class="chart-card large">
+              <div class="chart-header"><h3>CPU Utilization — Last 24 Hours (%)</h3></div>
+              <canvas id="cpuChart" height="150"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>Memory Usage (%)</h3></div>
+              <canvas id="memChart" height="150"></canvas>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>Network I/O (MB/s)</h3></div>
+              <canvas id="netChart" height="150"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>Storage IOPS</h3></div>
+              <canvas id="iopsChart" height="150"></canvas>
+            </div>
+          </div>
+
+          <!-- Application Logs -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>📋 Application Logs (CloudWatch)</h3>
+              <div class="log-filters">
+                <select class="form-control" style="width:180px;">
+                  <option>iam-api/production</option>
+                  <option>auth-service/production</option>
+                  <option>nginx-proxy/access</option>
+                </select>
+                <button class="btn-sm" onclick="clearLogs()">Clear</button>
+              </div>
+            </div>
+            <div class="log-viewer" id="app-logs"></div>
+          </div>
+        </section>
+
+        <!-- ===== AUTOMATION SECTION ===== -->
+        <section id="section-automation" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Automation Scripts</h1>
+              <p class="section-desc">Shell scripts for server deployments, backups, web server configs, and routine maintenance</p>
+            </div>
+            <button class="btn-primary" onclick="showNewScriptModal()">+ New Script</button>
+          </div>
+
+          <div class="automation-layout">
+            <div class="script-list-panel">
+              <div class="panel-header"><h3>📁 Script Library</h3></div>
+              <div class="script-items" id="script-items">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div class="script-editor-panel">
+              <div class="panel-header">
+                <h3 id="script-editor-title">backup_db.sh</h3>
+                <div class="script-actions">
+                  <button class="btn-sm green" onclick="runScript()">▶ Execute</button>
+                  <button class="btn-sm" onclick="downloadScript()">⬇ Download</button>
+                </div>
+              </div>
+              <pre class="code-block script-code" id="script-editor-content"><code id="script-code-content"></code></pre>
+              <div class="script-output-panel" id="script-output" style="display:none;">
+                <div class="panel-header"><h3>📤 Execution Output</h3><button onclick="document.getElementById('script-output').style.display='none'" style="background:none;border:none;color:#888;cursor:pointer;">×</button></div>
+                <div class="log-viewer" id="script-log"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== RBAC SECTION ===== -->
+        <section id="section-rbac" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">RBAC & Access Control</h1>
+              <p class="section-desc">Role-based access control, IAM policies, permission management, and access reviews</p>
+            </div>
+            <button class="btn-primary" onclick="createRole()">+ Create Role</button>
+          </div>
+
+          <div class="rbac-layout">
+            <!-- Roles -->
+            <div class="panel-card">
+              <div class="panel-header"><h3>👔 Roles & Permissions</h3></div>
+              <div class="roles-list">
+                <div class="role-card role-admin">
+                  <div class="role-icon">👑</div>
+                  <div class="role-body">
+                    <div class="role-name">Super Administrator</div>
+                    <div class="role-desc">Full platform access — all resources, all regions</div>
+                    <div class="role-perms">
+                      <span class="perm-tag">iam:*</span>
+                      <span class="perm-tag">ec2:*</span>
+                      <span class="perm-tag">rds:*</span>
+                      <span class="perm-tag">s3:*</span>
+                      <span class="perm-tag">cloudwatch:*</span>
+                      <span class="perm-tag">+44 more</span>
+                    </div>
+                  </div>
+                  <div class="role-users">3 users</div>
+                </div>
+                <div class="role-card role-manager">
+                  <div class="role-icon">🏢</div>
+                  <div class="role-body">
+                    <div class="role-name">IAM Manager</div>
+                    <div class="role-desc">Manage identities, policies, and access reviews</div>
+                    <div class="role-perms">
+                      <span class="perm-tag">iam:Get*</span>
+                      <span class="perm-tag">iam:List*</span>
+                      <span class="perm-tag">iam:CreateRole</span>
+                      <span class="perm-tag">iam:AttachPolicy</span>
+                      <span class="perm-tag">+12 more</span>
+                    </div>
+                  </div>
+                  <div class="role-users">18 users</div>
+                </div>
+                <div class="role-card role-ops">
+                  <div class="role-icon">⚙️</div>
+                  <div class="role-body">
+                    <div class="role-name">Operations Engineer</div>
+                    <div class="role-desc">Infrastructure operations, monitoring, deployments</div>
+                    <div class="role-perms">
+                      <span class="perm-tag">ec2:Describe*</span>
+                      <span class="perm-tag">cloudwatch:GetMetric*</span>
+                      <span class="perm-tag">logs:FilterLogEvents</span>
+                      <span class="perm-tag">+8 more</span>
+                    </div>
+                  </div>
+                  <div class="role-users">34 users</div>
+                </div>
+                <div class="role-card role-readonly">
+                  <div class="role-icon">👁️</div>
+                  <div class="role-body">
+                    <div class="role-name">Security Auditor</div>
+                    <div class="role-desc">Read-only access for compliance and audit reviews</div>
+                    <div class="role-perms">
+                      <span class="perm-tag">iam:Get*</span>
+                      <span class="perm-tag">iam:List*</span>
+                      <span class="perm-tag">cloudtrail:LookupEvents</span>
+                      <span class="perm-tag">+6 more</span>
+                    </div>
+                  </div>
+                  <div class="role-users">12 users</div>
+                </div>
+                <div class="role-card role-readonly">
+                  <div class="role-icon">👤</div>
+                  <div class="role-body">
+                    <div class="role-name">Developer (Read)</div>
+                    <div class="role-desc">Application developers with read-only IAM access</div>
+                    <div class="role-perms">
+                      <span class="perm-tag">iam:GetUser</span>
+                      <span class="perm-tag">iam:GetRole</span>
+                      <span class="perm-tag">sts:AssumeRole</span>
+                    </div>
+                  </div>
+                  <div class="role-users">142 users</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Access Review -->
+            <div class="panel-card">
+              <div class="panel-header"><h3>🔍 Access Review & Compliance</h3></div>
+              <div class="access-review">
+                <div class="review-stat-row">
+                  <div class="review-stat"><div class="rs-val green">89%</div><div class="rs-label">Compliance Score</div></div>
+                  <div class="review-stat"><div class="rs-val red">23</div><div class="rs-label">Overprivileged Accounts</div></div>
+                  <div class="review-stat"><div class="rs-val yellow">47</div><div class="rs-label">Pending Reviews</div></div>
+                  <div class="review-stat"><div class="rs-val blue">1,247</div><div class="rs-label">Active Policies</div></div>
+                </div>
+                <canvas id="rbacChart" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== REPORTING SECTION ===== -->
+        <section id="section-reporting" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Reports & Analytics</h1>
+              <p class="section-desc">Executive reporting portal with aggregated performance insights and data-driven analytics</p>
+            </div>
+            <button class="btn-primary" onclick="exportReport()">📥 Export Report</button>
+          </div>
+
+          <div class="report-filters">
+            <select class="form-control"><option>Last 30 Days</option><option>Last 90 Days</option><option>Last Year</option><option>Custom Range</option></select>
+            <select class="form-control"><option>All Regions</option><option>us-east-1</option><option>us-west-2</option><option>ap-south-1</option><option>eu-central-1</option></select>
+            <select class="form-control"><option>All Departments</option><option>IT Operations</option><option>Security</option><option>Engineering</option></select>
+            <button class="btn-secondary" onclick="applyFilters()">Apply Filters</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value">98.7%</div>
+                <div class="kpi-label">Authentication Success Rate</div>
+                <div class="kpi-change positive">↑ 0.3% vs prev period</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value">2.1M</div>
+                <div class="kpi-label">Auth Events (30 days)</div>
+                <div class="kpi-change positive">↑ 18.2% growth</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon orange"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value">142ms</div>
+                <div class="kpi-label">Avg Auth Latency</div>
+                <div class="kpi-change positive">↓ 28ms improved</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg></div>
+              <div class="kpi-data">
+                <div class="kpi-value">24,891</div>
+                <div class="kpi-label">Total Managed Users</div>
+                <div class="kpi-change positive">↑ 2,450 new</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-card large">
+              <div class="chart-header"><h3>Monthly Auth Events Trend</h3></div>
+              <canvas id="trendChart" height="160"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>Top Auth Methods</h3></div>
+              <canvas id="authMethodChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>Failed Logins by Region</h3></div>
+              <canvas id="failedLoginChart" height="200"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>Policy Usage Heatmap</h3></div>
+              <canvas id="policyChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Compliance Reports -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>📊 Compliance & Audit Reports</h3></div>
+            <table class="data-table">
+              <thead><tr><th>Report Name</th><th>Type</th><th>Generated</th><th>Period</th><th>Status</th><th>Download</th></tr></thead>
+              <tbody>
+                <tr><td>SOC2 Type II Audit Trail</td><td><span class="badge blue">Compliance</span></td><td>Jun 01, 2026</td><td>Q1 2026</td><td><span class="badge green">Complete</span></td><td><button class="btn-xs" onclick="downloadReport('SOC2')">📥 PDF</button></td></tr>
+                <tr><td>IAM Access Review</td><td><span class="badge purple">Access</span></td><td>Jun 15, 2026</td><td>May 2026</td><td><span class="badge green">Complete</span></td><td><button class="btn-xs" onclick="downloadReport('IAM-Access')">📥 PDF</button></td></tr>
+                <tr><td>Multi-Region Uptime Report</td><td><span class="badge teal">Operations</span></td><td>Jun 20, 2026</td><td>May 2026</td><td><span class="badge green">Complete</span></td><td><button class="btn-xs" onclick="downloadReport('Uptime')">📥 PDF</button></td></tr>
+                <tr><td>Security Incidents Summary</td><td><span class="badge red">Security</span></td><td>Jun 22, 2026</td><td>Jun 2026</td><td><span class="badge yellow">In Progress</span></td><td><button class="btn-xs" disabled>⏳ Pending</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== PRICING SECTION ===== -->
+        <section id="section-pricing" class="section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Pricing Calculator</h1>
+              <p class="section-desc">AWS infrastructure cost estimates broken down by service tier, usage pattern, and region</p>
+            </div>
+            <button class="btn-primary" onclick="exportPricing()">📥 Export Estimate</button>
+          </div>
+
+          <!-- Total Cost Banner -->
+          <div class="cost-banner">
+            <div class="cost-banner-left">
+              <div class="cost-total-label">Estimated Monthly Total</div>
+              <div class="cost-total" id="price-total">$18,420.00</div>
+              <div class="cost-total-sub">Across 4 regions • All services • On-Demand pricing</div>
+            </div>
+            <div class="cost-banner-right">
+              <div class="cost-savings">
+                <div class="savings-label">Reserved Instance Savings</div>
+                <div class="savings-val">-$5,847/mo</div>
+              </div>
+              <div class="cost-savings">
+                <div class="savings-label">Savings Plans</div>
+                <div class="savings-val">-$2,130/mo</div>
+              </div>
+              <div class="cost-savings optimized">
+                <div class="savings-label">Optimized Estimate</div>
+                <div class="savings-val green">$10,443/mo</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Pricing Breakdown -->
+          <div class="pricing-grid" id="pricing-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Pricing Chart -->
+          <div class="charts-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>Cost by Service Category</h3></div>
+              <canvas id="costPieChart" height="250"></canvas>
+            </div>
+            <div class="chart-card large">
+              <div class="chart-header"><h3>Monthly Cost Trend + Forecast</h3></div>
+              <canvas id="costTrendChart" height="150"></canvas>
+            </div>
+          </div>
+
+          <!-- Optimization Recommendations -->
+          <div class="panel-card">
+            <div class="panel-header"><h3>💡 Cost Optimization Recommendations</h3></div>
+            <div class="optimization-list">
+              <div class="opt-item high">
+                <div class="opt-priority">HIGH</div>
+                <div class="opt-body">
+                  <div class="opt-title">Convert 24 EC2 instances to Reserved Instances (1-year term)</div>
+                  <div class="opt-desc">Current: On-Demand at $0.192/hr each. Reserved: $0.119/hr. Save ~38% on compute costs.</div>
+                </div>
+                <div class="opt-saving">-$3,240/mo</div>
+              </div>
+              <div class="opt-item medium">
+                <div class="opt-priority med">MED</div>
+                <div class="opt-body">
+                  <div class="opt-title">Enable S3 Intelligent-Tiering for log storage</div>
+                  <div class="opt-desc">Auto-tier infrequently accessed logs to lower-cost storage classes.</div>
+                </div>
+                <div class="opt-saving">-$420/mo</div>
+              </div>
+              <div class="opt-item medium">
+                <div class="opt-priority med">MED</div>
+                <div class="opt-body">
+                  <div class="opt-title">Right-size 8 underutilized t3.large to t3.medium</div>
+                  <div class="opt-desc">Avg CPU: 18%. Downsizing saves 50% on those instances.</div>
+                </div>
+                <div class="opt-saving">-$187/mo</div>
+              </div>
+              <div class="opt-item low">
+                <div class="opt-priority low">LOW</div>
+                <div class="opt-body">
+                  <div class="opt-title">Apply Savings Plans for Fargate/ECS workloads</div>
+                  <div class="opt-desc">Compute Savings Plans provide up to 66% discount on Fargate usage.</div>
+                </div>
+                <div class="opt-saving">-$2,130/mo</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- end page-content -->
+    </main>
+  </div><!-- end app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
